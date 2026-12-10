@@ -1,5 +1,8 @@
-Задание 1
+# Задание 1
 
+SQL-запрос для расчёта retention:
+
+```sql
 WITH user_activity AS (
     SELECT
         u.id AS user_id,
@@ -29,4 +32,4 @@ SELECT
 FROM user_activity
 GROUP BY cohort_month
 ORDER BY cohort_month;
-
+```
