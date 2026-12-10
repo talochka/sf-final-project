@@ -14,7 +14,6 @@ WITH user_activity AS (
         u.id,
         DATE_TRUNC('month', u.date_joined)
 )
-
 SELECT
     cohort_month,
 
