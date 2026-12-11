@@ -41,5 +41,36 @@ ORDER BY cohort_month;
 3. На 30-ый день в четырёх когортах (апрель, май, июнь и октябрь 2021 года) показатель равен нулю. В восьми из четырнадцати когорт удержание на 90-й день равно нулю (март-июль 2021 года, октябрь 2021 года, март-апрель 2022 года).
 
 # Задание 2
-   
 
+```sql
+WITH user_balance AS (
+    SELECT
+        u.id,
+        COALESCE(SUM(
+            CASE
+                WHEN t.type_id IN (2, 3, 4, 5, 6, 7, 8, 9, 10, 11,
+                                   12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 29, 30)
+                THEN COALESCE(t.value, 0)
+                ELSE 0
+            END
+        ), 0) AS credited,
+        COALESCE(SUM(
+            CASE
+                WHEN t.type_id IN (1, 23, 24, 25, 26, 27, 28)
+                THEN COALESCE(t.value, 0)
+                ELSE 0
+            END
+        ), 0) AS spent
+    FROM users u
+    LEFT JOIN transaction t ON t.user_id = u.id
+    GROUP BY u.id
+)
+SELECT
+    ROUND(AVG(spent), 2) AS avg_spent_per_user,
+    ROUND(AVG(credited), 2) AS avg_credited_per_user,
+    ROUND(AVG(credited - spent), 2) AS avg_balance,
+    PERCENTILE_CONT(0.5) WITHIN GROUP (
+        ORDER BY credited - spent
+    ) AS median_balance
+FROM user_balance;
+```
