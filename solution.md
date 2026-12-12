@@ -150,3 +150,38 @@ SELECT
     ) FROM active_users)
         AS active_users_percent;
 ```
+### Часть 2
+
+```sql
+WITH purchases AS (
+    SELECT
+        user_id,
+        type_id
+    FROM transaction
+    WHERE type_id IN (23, 24, 25, 27)
+),
+purchase_metrics AS (
+    SELECT
+        COUNT(DISTINCT user_id) FILTER (WHERE type_id = 23) AS task_buyers,
+        COUNT(DISTINCT user_id) FILTER (WHERE type_id = 27) AS test_buyers,
+        COUNT(DISTINCT user_id) FILTER (WHERE type_id = 24) AS hint_buyers,
+        COUNT(DISTINCT user_id) FILTER (WHERE type_id = 25) AS solution_buyers,
+        COUNT(*) AS total_openings,
+        COUNT(DISTINCT user_id) AS buyers_total
+    FROM purchases
+),
+transaction_metrics AS (
+    SELECT COUNT(DISTINCT user_id) AS users_with_transactions
+    FROM transaction
+)
+SELECT
+    pm.task_buyers,
+    pm.test_buyers,
+    pm.hint_buyers,
+    pm.solution_buyers,
+    pm.total_openings,
+    pm.buyers_total,
+    tm.users_with_transactions
+FROM purchase_metrics pm
+CROSS JOIN transaction_metrics tm;
+```
