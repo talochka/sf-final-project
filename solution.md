@@ -49,14 +49,14 @@ WITH user_balance AS (
         COALESCE(SUM(
             CASE
                 WHEN t.type_id IN (2, 3, 4, 5, 6, 7, 8, 9, 10, 11,
-                                   12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 29, 30)
+                                   12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 29)
                 THEN COALESCE(t.value, 0)
                 ELSE 0
             END
         ), 0) AS credited,
         COALESCE(SUM(
             CASE
-                WHEN t.type_id IN (1, 23, 24, 25, 26, 27, 28)
+                WHEN t.type_id IN (1, 23, 24, 25, 26, 27, 28, 30)
                 THEN COALESCE(t.value, 0)
                 ELSE 0
             END
